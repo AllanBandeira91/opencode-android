@@ -1,0 +1,26 @@
+//! rune-kit: generic, themable components for Rune.
+//!
+//! Compatibility facade re-exporting [`rune_kit_core`] with its `studio` component set always
+//! enabled, including when `rune-kit` is depended on with `default-features = false`. Every public
+//! module, type, trait and helper resolves to [`rune_kit_core`]'s single canonical definition so
+//! [`Kit`] and all component types share identical `TypeId`s across crates.
+
+#![forbid(unsafe_code)]
+
+#[allow(deprecated)]
+pub use rune_kit_core::*;
+
+#[cfg(test)]
+mod tests {
+    use std::any::TypeId;
+
+    #[test]
+    fn facade_core_and_theme_share_canonical_kit_and_studio_types() {
+        assert_eq!(TypeId::of::<super::Kit>(), TypeId::of::<rune_kit_core::Kit>());
+        assert_eq!(TypeId::of::<super::CodeEditor>(), TypeId::of::<rune_kit_core::CodeEditor>());
+        let themed: &'static super::Kit = rune_theme_opencode::kit(true);
+        let _btn = super::Button::new("Save").build(themed);
+        let edit = rune::TextEdit::new("fn main() {}");
+        let _editor = super::CodeEditor::new(&edit).build(themed);
+    }
+}

@@ -1,0 +1,96 @@
+[package]
+name = "opencode-ui-shell-android"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "OpenCode Infinite Android shell hosting the real opencode_desktop UI (Fase 4 proof, outside android/)"
+
+# Same cdylib name as android/shell so the integration step is a drop-in swap
+# of libopencode_shell.so in jniLibs; dev.rune.lib_name stays "opencode_shell".
+[lib]
+name = "opencode_shell"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The real desktop UI library, features reduced exactly as the clean Android
+# check (seção 10): no knobs/office/stories on Android yet.
+opencode-desktop = { path = "../../repo/opencode-app/rune/apps/desktop", default-features = false }
+# Only for rune::android_main! (JNI_OnLoad export); same pinned rev as the
+# desktop workspace so feature unification matches the app graph.
+rune = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df", default-features = false, features = ["embedded-fonts", "svg"] }
+# sigaction/sigaltstack p/ reinstalar o handler de crash do shell depois do
+# run_native (os hooks do last_exit sobrescrevem os nossos; diag2).
+libc = "0.2"
+
+[profile.dev]
+debug = 0
+
+# Perf1: o diag4 rodava neste perfil dev (opt-level 0, debug-assertions e
+# overflow-checks ligados em todo o grafo, motion log sempre ligado) e a UI
+# lagava no aparelho. Release otimiza o grafo inteiro; thin LTO + 16 codegen
+# units e o meio-termo viavel na VM (fat LTO/1 unit pede ~10 GB/25-60 min no
+# workspace desktop). panic=unwind mantido (catch_unwind no shell).
+[profile.release]
+opt-level = 3
+debug = 0
+debug-assertions = false
+overflow-checks = false
+lto = "thin"
+codegen-units = 16
+incremental = false
+strip = "symbols"
+
+# Vendored Rune (phase4/vendor/rune, rev 7e84d9a; see VENDORED.md there): every package
+# from the git source in Cargo.lock is patched to its vendored path so local Android
+# patches (dynamic surface backend order, first-frame bootlog) build into the shell.
+[patch."https://github.com/anomalyco/rune"]
+naga = { path = "../vendor/rune/vendor/naga" }
+parley_engine = { path = "../vendor/rune/vendor/parley_engine" }
+procwatch = { path = "../vendor/rune/crates/procwatch" }
+rune = { path = "../vendor/rune/crates/rune" }
+rune-accesskit-atspi-common = { path = "../vendor/rune/vendor/accesskit_atspi_common" }
+rune-accesskit-macos = { path = "../vendor/rune/vendor/accesskit_macos" }
+rune-accesskit-unix = { path = "../vendor/rune/vendor/accesskit_unix" }
+rune-accesskit-windows = { path = "../vendor/rune/vendor/accesskit_windows" }
+rune-core = { path = "../vendor/rune/crates/rune-core" }
+rune-edit = { path = "../vendor/rune/crates/rune-edit" }
+rune-gpu = { path = "../vendor/rune/crates/rune-gpu" }
+rune-headless = { path = "../vendor/rune/crates/rune-headless" }
+rune-highlights = { path = "../vendor/rune/crates/rune-highlights" }
+rune-i18n = { path = "../vendor/rune/crates/rune-i18n" }
+rune-image = { path = "../vendor/rune/crates/rune-image" }
+rune-justify = { path = "../vendor/rune/crates/rune-justify" }
+rune-kit-core = { path = "../vendor/rune/crates/rune-kit-core" }
+rune-knobs = { path = "../vendor/rune/crates/rune-knobs" }
+rune-mac = { path = "../vendor/rune/crates/rune-mac" }
+rune-media = { path = "../vendor/rune/crates/rune-media" }
+rune-mermaid = { path = "../vendor/rune/crates/rune-mermaid" }
+rune-motion = { path = "../vendor/rune/crates/rune-motion" }
+rune-notify = { path = "../vendor/rune/crates/rune-notify" }
+rune-paint = { path = "../vendor/rune/crates/rune-paint" }
+rune-perf = { path = "../vendor/rune/crates/rune-perf" }
+rune-perf-monitor = { path = "../vendor/rune/crates/rune-perf-monitor" }
+rune-present = { path = "../vendor/rune/crates/rune-present" }
+rune-preview = { path = "../vendor/rune/crates/rune-preview" }
+rune-psychoscript = { path = "../vendor/rune/crates/rune-psychoscript" }
+rune-register = { path = "../vendor/rune/crates/rune-register" }
+rune-render = { path = "../vendor/rune/crates/rune-render" }
+rune-spell = { path = "../vendor/rune/crates/rune-spell" }
+rune-staging = { path = "../vendor/rune/crates/rune-staging" }
+rune-taffy = { path = "../vendor/rune/crates/rune-taffy" }
+rune-text = { path = "../vendor/rune/crates/rune-text" }
+rune-theme-opencode = { path = "../vendor/rune/themes/opencode" }
+rune-tiny-skia-path = { path = "../vendor/rune/vendor/tiny-skia-path" }
+rune-transfer = { path = "../vendor/rune/crates/rune-transfer" }
+sctk-adwaita = { path = "../vendor/rune/vendor/sctk-adwaita" }
+wgpu-hal = { path = "../vendor/rune/vendor/wgpu-hal" }
+winit = { path = "../vendor/rune/vendor/winit" }
+
+# Same patches the desktop workspace applies (rune/Cargo.toml), now from the vendored tree.
+[patch.crates-io]
+libmimalloc-sys = { path = "../../repo/opencode-app/rune/vendor/libmimalloc-sys" }
+wgpu-hal = { path = "../vendor/rune/vendor/wgpu-hal" }
+winit = { path = "../vendor/rune/vendor/winit" }
+sctk-adwaita = { path = "../vendor/rune/vendor/sctk-adwaita" }
+parley_engine = { path = "../vendor/rune/vendor/parley_engine" }
+naga = { path = "../vendor/rune/vendor/naga" }

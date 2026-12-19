@@ -1,0 +1,46 @@
+# Build outputs and generated binaries — never publish these.
+android/out/
+android/app/src/main/jniLibs/
+phase4/out/
+phase4/ui-shell/out/
+phase4/ui-shell/target/
+phase4/out-armv7/
+phase4/out-arm64-node/
+phase4/out-node32/
+target-armv7/
+phase5/helpers/
+target/
+toolchain/
+*.apk
+*.aab
+*.idsig
+*.so
+*.o
+*.a
+
+# Signing material and secrets — generate your own, never commit.
+*.keystore
+*.jks
+*.pem
+*.p12
+.env
+.env.*
+!/.env.example
+auth.json
+service.json
+
+# Local state / logs / diagnostics
+*.log
+server-state.txt
+session.txt
+stage.txt
+gpu-backend.txt
+perf-frame.log
+opencode-diagnostico-*.txt
+last-exit.bin
+skip-restore.bin
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store

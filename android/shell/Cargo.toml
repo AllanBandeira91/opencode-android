@@ -1,0 +1,27 @@
+[package]
+name = "opencode-shell-android"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "OpenCode Infinite Android shell (Rune cdylib hosted by dev.rune.RuneActivity)"
+
+[lib]
+name = "opencode_shell"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Same pinned Rune rev as the desktop workspace (rune/Cargo.toml).
+rune = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df", default-features = false, features = ["embedded-fonts", "svg"] }
+
+[profile.dev]
+debug = 0
+
+# Same patches the desktop workspace applies (rune/Cargo.toml), so the shell
+# resolves the exact Rune fork graph the app builds with.
+[patch.crates-io]
+libmimalloc-sys = { path = "../../repo/opencode-app/rune/vendor/libmimalloc-sys" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "7e84d9a224eff3e358d71ecffc8785386bee22df" }
