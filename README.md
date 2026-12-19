@@ -4,7 +4,7 @@
 
 **O OpenCode Infinite rodando no seu celular — interface completa, nativa, em um único APK universal.**
 
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0-blue)](https://github.com/AllanBandeira91/opencode-android/releases)
+[![Versão](https://img.shields.io/badge/vers%C3%A3o-1.2-blue)](https://github.com/AllanBandeira91/opencode-android/releases)
 [![Android](https://img.shields.io/badge/Android-8.0%2B%20(API%2026%2B)-3DDC84?logo=android&logoColor=white)](#requisitos)
 [![APK universal](https://img.shields.io/badge/APK-universal%2032%20%2B%2064%20bits-orange)](#requisitos)
 [![Licença](https://img.shields.io/badge/licen%C3%A7a-GPLv3-lightgrey)](LICENSE)
@@ -26,6 +26,73 @@ toca no ícone, vê a tela de carregamento com a logo do OpenCode e cai
 direto na interface — sem telas de configuração de servidor e sem
 precisar de um computador ligado.
 
+> 🚫 **PROIBIDA A VENDA:** este projeto é **gratuito e open source**.
+> Ninguém está autorizado a vender este APK ou o projeto. Se você pagou
+> por ele, foi enganado — peça reembolso. Baixe somente do GitHub
+> oficial: **github.com/AllanBandeira91/opencode-android**.
+
+## Novidades
+
+### 1.2
+
+- **Central de Permissões da IA** (Configurações > Permissões da IA):
+  a IA pode acessar o dispositivo — arquivos da pasta que você
+  conceder, fotos, câmera, microfone, localização, notificações,
+  contatos, calendário, SMS, ligações, área de transferência, abrir
+  apps/links, lanterna/vibração, Bluetooth, instalar APK, sobrepor
+  apps, acessibilidade (ler/tocar na tela), uso de apps e bateria sem
+  restrição. Cada permissão tem seu interruptor, com **Ativar todas** /
+  **Desativar todas**, e o padrão é **tudo desligado**: ligar pede a
+  permissão do Android, desligar bloqueia a IA na hora.
+- **Regra: a IA não pode prejudicar o dispositivo.** Apagar dados,
+  desinstalar apps, formatar ou mudar configurações críticas é
+  bloqueado sempre. Ações sensíveis (enviar SMS, ligar, instalar app,
+  tirar foto, gravar áudio, tocar na tela, postar por você) pedem a
+  sua confirmação na hora, mesmo com a permissão ligada. Tudo que a
+  IA faz no aparelho fica registrado para você auditar.
+- **Contas conectadas (login pela web)**: navegador dentro do app com
+  sessão persistente — Google, YouTube, Instagram, LinkedIn, GitHub,
+  Facebook e X. Você faz login manualmente (a senha nunca passa pela
+  IA); com a permissão ligada, a IA abre páginas e lê o que a conta
+  vê, e só clica/digita com a sua confirmação. Alguns serviços
+  bloqueiam login em navegador embutido (o Google costuma bloquear;
+  Instagram/LinkedIn podem pedir verificação) — o app avisa e a sessão
+  pode ser desconectada a qualquer momento.
+- **Configurações de celular**: tela de Configurações organizada
+  (conta/modelos, contas conectadas, permissões da IA, notificações,
+  celular, aparência, sobre/diagnóstico), sem opções de desktop
+  (atalhos de teclado de PC, layout de PC, terminal de PC) no Android.
+  Layout de interface de celular, **zoom com gesto de pinça** e
+  explicações em linguagem de toque/gesto.
+- **Login de provedor pela web** também no DeepAI e DigitalOcean
+  (colar a URL de retorno quando o navegador não alcança o app), e
+  retorno `opencode://` tratado pelo app.
+- **Mais fluidez e APK mais leve**, sem tirar nenhum recurso.
+- **Geração de imagens**: usa o provedor de imagem que você conectar
+  em Configurações > Provedores (login pela web ou chave). Os modelos
+  gratuitos de conversa não geram imagem; se nenhum provedor de imagem
+  estiver conectado, o erro agora diz qual provedor foi tentado e onde
+  conectar, em vez de uma mensagem genérica de credencial.
+
+### 1.1
+
+- **Enviar arquivos, imagens e câmera para a IA** pelo botão `+`.
+- **Emojis** coloridos do sistema no composer e nas mensagens.
+- **Ditado por voz em pt-BR** pelo reconhecedor do Android.
+- **Compartilhar para o app**: texto/imagem/arquivo de outro app abre
+  no campo de escrita.
+- **Fluidez**: build otimizada, menos trabalho por frame (teclado,
+  rolagem e streaming mais lisos) e medição de FPS no diagnóstico.
+- **Recuperação do toque**: se o toque parar de responder depois de
+  enviar uma mensagem, o app detecta e se recupera; o diagnóstico
+  pode ser compartilhado pela notificação do app.
+
+### 1.0
+
+- Primeira versão pública: interface completa nativa, APK universal
+  32+64 bits, Android 8+, modelos gratuitos, entrada direta com a
+  logo do OpenCode e diagnóstico compartilhável sem senhas.
+
 ## Recursos
 
 - **Interface completa** do OpenCode Infinite adaptada para toque:
@@ -41,6 +108,16 @@ precisar de um computador ligado.
 - **Colar texto e imagem**: segure o dedo no campo de escrita para
   colar texto copiado de outro app ou uma imagem, que entra como anexo
   na conversa. Copiar/recortar texto selecionado também funciona.
+- **Anexar arquivos, fotos e câmera** (1.1): pelo botão `+` do campo
+  de escrita — arquivos do aparelho (PDF, texto, código etc.), fotos
+  da galeria ou foto tirada na hora com o app de câmera do sistema,
+  sem pedir permissão de armazenamento nem de câmera.
+- **Ditado por voz** (1.1): botão de microfone no campo de escrita usa
+  o reconhecedor de voz do Android em português; o texto reconhecido
+  entra na mensagem para você revisar antes de enviar.
+- **Compartilhar para o app** (1.1): texto, imagem ou arquivo de outro
+  app pode ser compartilhado direto para o OpenCode Android e abre no
+  campo de escrita.
 - **Um APK só para 32 e 64 bits** (`armeabi-v7a` + `arm64-v8a`): o
   Android escolhe automaticamente as bibliotecas certas para o seu
   aparelho. Não precisa saber a arquitetura do seu celular.
@@ -72,7 +149,7 @@ precisar de um computador ligado.
 ## Instalação
 
 1. Na página de [**Releases**](https://github.com/AllanBandeira91/opencode-android/releases)
-   deste repositório, baixe `opencode-android-1.0.apk`.
+   deste repositório, baixe `opencode-android-1.2.apk`.
 2. *(Opcional, recomendado)* Confira a integridade do arquivo
    comparando o hash dele com o publicado em `SHA256SUMS.txt`, na mesma
    Release.
@@ -86,12 +163,12 @@ precisar de um computador ligado.
 
 > Se você usou alguma versão anterior de teste com outro nome de
 > pacote, esta versão instala como um app novo: o login não migra
-> automaticamente. Depois de validar a 1.0, pode desinstalar a antiga.
+> automaticamente. Depois de validar a 1.2, pode desinstalar a antiga.
 
 ## Limitações atuais
 
-Esta é a primeira versão pública do porte; parte do projeto desktop
-ainda está em desenvolvimento no Android. Sendo honesto:
+Parte do projeto desktop ainda está em desenvolvimento no Android.
+Sendo honesto:
 
 - **Terminal, git e ferramentas de arquivos** ainda não têm paridade
   completa com o desktop.
@@ -101,9 +178,12 @@ ainda está em desenvolvimento no Android. Sendo honesto:
   no Android.
 - As **ferramentas `rune`** do agente estão temporariamente desativadas
   no Android, aguardando reativação gradual e testada.
-- Notificações avançadas, ditado por voz, navegador embutido, prévia de
-  documentos e atualização dentro do app ainda não foram portados.
-- O APK da versão 1.0 é assinado com **chave de desenvolvimento**. Isso
+- Leitura em voz alta (TTS), prévia de documentos e atualização
+  automática dentro do app ainda não foram portados.
+- Alguns serviços bloqueiam login no navegador embutido das Contas
+  conectadas (o Google costuma bloquear; Instagram/LinkedIn podem
+  pedir verificação).
+- O APK é assinado com **chave de desenvolvimento**. Isso
   não afeta o uso, mas uma futura troca para chave de lançamento pode
   exigir desinstalar e reinstalar o app.
 - Aparelhos 32 bits e com pouca memória são necessariamente mais
@@ -119,9 +199,9 @@ ainda está em desenvolvimento no Android. Sendo honesto:
   senha.
 - Suas credenciais de provedores ficam no armazenamento privado do
   app, sem backup em nuvem nem transferência para outro aparelho.
-- Permissões mínimas: internet, estado da rede, serviço em primeiro
-  plano, notificações e biometria (para a confirmação de presença do
-  agente). Nada além disso.
+- Permissões de dispositivo só são pedidas quando você liga o
+  interruptor correspondente na Central de Permissões da IA; com tudo
+  desligado, o app usa só o básico para funcionar.
 - **Importante:** como no desktop, o agente executa ferramentas com as
   permissões do app quando você aprova na interface. Ele não é isolado
   além da sandbox do Android — trate uma sessão como trataria o
@@ -131,7 +211,7 @@ ainda está em desenvolvimento no Android. Sendo honesto:
 ## Código-fonte e compilação
 
 Este projeto é **open source**. O código-fonte completo desta versão
-está no arquivo `opencode-android-1.0-source.tar.gz`, na mesma Release,
+está no arquivo `opencode-android-1.2-source.tar.gz`, na mesma Release,
 incluindo o porte Android e o projeto base com as adaptações.
 
 Resumo para compilar (detalhes, requisitos e notas importantes em
